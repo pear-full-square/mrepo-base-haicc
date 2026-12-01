@@ -26,7 +26,8 @@ haicc "swarms/*[state='started']" service/start
 ## Arguments
 
 The command that follows, its parts: `<protocol>/<action> <URI>
-<argument>...`.
+<argument>...`. None: the positions selected are the answer (decided,
+not built: "Selection first", below).
 
 ## Returns
 
@@ -37,10 +38,16 @@ The command that follows, its parts: `<protocol>/<action> <URI>
   then what the command said at each, in order, each under its position
   (`== swarms/swarm-1`); their attachments together. Nothing selected:
   said, `No position selected by <URI>: nothing run.`, not an error.
+- No command (decided, not built): the positions the URI selects, one a
+  line, their addresses as a command that followed would take them;
+  nothing read. Nothing selected: `No position selected by <URI>.`, not
+  an error. At a shortcut, sent on as `haicc <rest>`, what the mrepo it
+  was sent to returned.
 
 ## Errors
 
-- No command follows: `missing argument: command`.
+- No command follows: `missing argument: command` (decided to go, not
+  built: alone it returns the positions selected).
 - The URI is not in `main`.
 - A position named that is not there: `no node there`; in an mrepo
   that dispatches, also `no peer of the swarm by that unique URI`. One
@@ -52,6 +59,18 @@ The command that follows, its parts: `<protocol>/<action> <URI>
 
 ## Design
 
+- **Selection first** (the human, 2026-12-01: "it is a valid end command: it selects, that is what it feeds into the next command. On its own, it just returns it"; "haicc/goto does not read the data, it just returns positions - the same as you would pass on to the next command"): `goto` selects, through `exec.xpath`, read
+  logically as every action reads (`base-docs-xpath`, "XPath everywhere,
+  logically"); what it selects is what a command that follows is given,
+  and with none it is the answer: positions, nothing read. Decided
+  2026-12-01, not built: today it calls `query` itself, as stored, and
+  a command is required.
+- **A command acts at nodes, for now** (the human, 2026-12-01: "if
+  this causes issues then we can constrain it for the moment"): a
+  selected position that is a property pointer (a record, a value in a
+  document, a file) is refused where the URI names it, and skipped where
+  it selects; a command given a property pointer as its target is not
+  built.
 - **A peer of the swarm, by its unique URI**: a URI that is no position
   here and has a swarm and a name (`swarm-1/peer-2`) is handed to
   `dispatch/send`, where the mrepo has the `dispatch` protocol active
