@@ -1,6 +1,6 @@
 # goto
 
-Executes the command that follows at each position a URI selects, or sends it on at a shortcut.
+Selects the positions a URI names: executes the command that follows at each, or sends it on at a shortcut; alone, returns them.
 
 `haicc` alone is `haicc/goto`: the protocol's default action. The command
 that follows is the action's arguments, its parts as typed. It can be a
@@ -11,7 +11,7 @@ is in.
 
 It names one position in `main`, or selects several: it is a query
 (`mycelium-xpath` says what of XPath is built), read through
-`mrepo-base-xpath`. At a command line a query is quoted, its stars and
+`exec.xpath`, logically. At a command line a query is quoted, its stars and
 brackets being the shell's too:
 
 ```
@@ -26,8 +26,8 @@ haicc "swarms/*[state='started']" service/start
 ## Arguments
 
 The command that follows, its parts: `<protocol>/<action> <URI>
-<argument>...`. None: the positions selected are the answer (decided,
-not built: "Selection first", below).
+<argument>...`. None: the positions selected are the answer
+("Selection first", below).
 
 ## Returns
 
@@ -38,7 +38,7 @@ not built: "Selection first", below).
   then what the command said at each, in order, each under its position
   (`== swarms/swarm-1`); their attachments together. Nothing selected:
   said, `No position selected by <URI>: nothing run.`, not an error.
-- No command (decided, not built): the positions the URI selects, one a
+- No command: the positions the URI selects, one a
   line, their addresses as a command that followed would take them;
   nothing read. Nothing selected: `No position selected by <URI>.`, not
   an error. A link's own position is a position here, listed as any
@@ -51,8 +51,6 @@ not built: "Selection first", below).
 
 ## Errors
 
-- No command follows: `missing argument: command` (decided to go, not
-  built: alone it returns the positions selected).
 - The URI is not in `main`.
 - A position named that is not there: `no node there`; in an mrepo
   that dispatches, also `no peer of the swarm by that unique URI`. One
@@ -67,9 +65,8 @@ not built: "Selection first", below).
 - **Selection first** (the human, 2026-12-01: "it is a valid end command: it selects, that is what it feeds into the next command. On its own, it just returns it"; "haicc/goto does not read the data, it just returns positions - the same as you would pass on to the next command"): `goto` selects, through `exec.xpath`, read
   logically as every action reads (`base-docs-xpath`, "XPath everywhere,
   logically"); what it selects is what a command that follows is given,
-  and with none it is the answer: positions, nothing read. Decided
-  2026-12-01, not built: today it calls `query` itself, as stored, and
-  a command is required.
+  and with none it is the answer: positions, nothing read. Its
+  `XPathRequest` in the XPath log, as every action's.
 - **A command acts at nodes, for now** (the human, 2026-12-01: "if
   this causes issues then we can constrain it for the moment"): a
   selected position that is a property pointer (a record, a value in a
