@@ -1,6 +1,6 @@
 # goto
 
-Selects the positions a URI names: executes the command that follows at each, or sends it on at a shortcut; alone, returns them.
+Selects positions by a URI: the command that follows run at each, or sent on at a shortcut; alone, the positions.
 
 `haicc` alone is `haicc/goto`: the protocol's default action. The command
 that follows is the action's arguments, its parts as typed. It can be a
