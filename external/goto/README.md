@@ -41,8 +41,13 @@ not built: "Selection first", below).
 - No command (decided, not built): the positions the URI selects, one a
   line, their addresses as a command that followed would take them;
   nothing read. Nothing selected: `No position selected by <URI>.`, not
-  an error. At a shortcut, sent on as `haicc <rest>`, what the mrepo it
-  was sent to returned.
+  an error. A link's own position is a position here, listed as any
+  other, among others too: nothing crosses a link with no command and
+  no rest. Where the URI runs on through a link (a rest left), sent on
+  as `haicc <rest>`, what the mrepo it was sent to returned (the human,
+  2026-12-02: "agreed"). The `haicc` command line still asks for a
+  command after a URI (`haicc-base-app`): alone, `goto` is reached by a
+  request, not yet from the command line.
 
 ## Errors
 
