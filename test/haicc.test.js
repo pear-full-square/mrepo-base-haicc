@@ -32,7 +32,7 @@ const said = command => ({ message: `Ran ${command.join(' ')}.`, attachments: []
 const FILES = () => ({
   'main/.layer.json': {},
   'main/notes.txt': 'a text',
-  'main/host/.node.json': {},
+  'main/host/.keep': '',
   'avro/variants/main/host.json': { type: 'haiccing/base-package-runtime/link' },
   'avro/shortcuts/main/host.json': { mrepo: 'local/host' },
   'avro/variants/main/links/far.json': { type: 'haiccing/base-package-runtime/link' },
@@ -45,7 +45,7 @@ const FILES = () => ({
   'main/swarms/swarm-3/.node.json': { state: 'started', size: 9 },
   'links/1795312345678.json': { topic: '/links', key: null, offset: 1795312345678, headers: { valueType: 'haiccing/base-package-runtime/link-index' }, value: { links: [{ mount: 'main/host', uri: 'local/host', at: 'host', folder: '../local/host' }, { mount: 'main/links/far', uri: 'swarm-9/far', at: 'links/far', folder: '../swarm-9/far' }] } },
   'main/links/.node.json': {},
-  'main/links/far/.node.json': {}
+  'main/links/far/.keep': ''
 })
 // the active protocols' record, dispatch among them
 const ACTIVE = { 'protocols/1795312345678.json': { topic: '/protocols', key: null, offset: 1795312345678, headers: { valueType: 'haiccing/base-package-protocol/active-protocols' }, value: { protocols: { dispatch: { actions: {} } } } } }
