@@ -49,7 +49,10 @@ Nothing selected: said, `None of the install's <m> mrepos selected by
 Read by programs as written (the how-to runner, SPLectral's server):
 each line exact. Its service state added to it (decided 2026-12-03
 with SPLectral's stage 1, not built): `..., running, its service
-started.`, `... no service.` where it has none. A typed list attached
+started.`, `... no service.` where it has none; the recorded state,
+its topic's latest, not a live one (a runtime that ended: `not
+running, its service started.`); filtered as the other fields
+(`[service='started']`). A typed list attached
 instead was decided and reversed (a reader that is no mrepo holds no
 such type; a fact said once): later, with a typed reader for such a
 program.
