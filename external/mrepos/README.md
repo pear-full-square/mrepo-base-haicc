@@ -46,6 +46,12 @@ order, its unique URI first, exact: `<uri> at <position>, from
 Nothing selected: said, `None of the install's <m> mrepos selected by
 <xpath>.`
 
+Attached (decided 2026-12-03 with SPLectral's stage 1, not built): the
+same mrepos as a typed list, each its unique URI, its position, its
+package and whether it runs, for a program that acts on them (SPLectral's
+server: structure where something acts on it, `base-docs-avro`,
+"Structure or language"); its type `base-package-haicc`'s.
+
 ## Errors
 
 - No work folder in the mrepo: the registry is not there.
