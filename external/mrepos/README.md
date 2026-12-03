@@ -46,11 +46,13 @@ order, its unique URI first, exact: `<uri> at <position>, from
 Nothing selected: said, `None of the install's <m> mrepos selected by
 <xpath>.`
 
-Attached (decided 2026-12-03 with SPLectral's stage 1, not built): the
-same mrepos as a typed list, each its unique URI, its position, its
-package and whether it runs, for a program that acts on them (SPLectral's
-server: structure where something acts on it, `base-docs-avro`,
-"Structure or language"); its type `base-package-haicc`'s.
+Read by programs as written (the how-to runner, SPLectral's server):
+each line exact. Its service state added to it (decided 2026-12-03
+with SPLectral's stage 1, not built): `..., running, its service
+started.`, `... no service.` where it has none. A typed list attached
+instead was decided and reversed (a reader that is no mrepo holds no
+such type; a fact said once): later, with a typed reader for such a
+program.
 
 ## Errors
 
